@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Sanita Hotel | Waterfront Boutique Hotel &amp; Restaurant - Apia, Samoa</title>
+  <style>
+    :root {
+      --ocean: #0f766e;
+      --ocean-deep: #0b192c;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --sand: #fafaf9;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; scroll-behavior: smooth; }
+    body { background: var(--sand); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+    /* Top Promo Ribbon */
+    .promo-bar {
+      background: linear-gradient(90deg, #b45309, #d97706);
+      color: #fff; text-align: center; padding: 7px 12px;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.4px;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 25, 44, 0.96);
+      padding: 13px 18px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .brand { color: #fff; font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+    .brand span { color: #fbbf24; font-family: Georgia, serif; font-style: italic; }
+    .nav-cta {
+      background: #fbbf24; color: #0b192c; text-decoration: none;
+      padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 12px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(160deg, #0b192c 0%, #0f766e 100%);
+      color: #fff; text-align: center; padding: 64px 20px 58px;
+      position: relative;
+    }
+    .loc-pill {
+      display: inline-block; background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.3); color: #fef3c7;
+      padding: 5px 14px; border-radius: 999px; font-size: 11px;
+      font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .hero h1 { font-family: Georgia, serif; font-size: 34px; line-height: 1.18; max-width: 700px; margin: 0 auto 14px; }
+    .hero h1 span { color: #fbbf24; }
+    .hero p { font-size: 15px; color: #e2e8f0; max-width: 560px; margin: 0 auto 26px; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706); color: #0b192c;
+      padding: 13px 24px; border-radius: 12px; font-weight: 800;
+      text-decoration: none; font-size: 14px; border: none; cursor: pointer;
+    }
+    .btn-glass {
+      background: rgba(255,255,255,0.14); color: #fff;
+      border: 1px solid rgba(255,255,255,0.38); padding: 13px 24px;
+      border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 14px;
+    }
+
+    /* Highlights Strip */
+    .strip-wrap { max-width: 960px; margin: -28px auto 0; padding: 0 16px; }
+    .strip {
+      background: #fff; border-radius: 18px; padding: 18px;
+      box-shadow: 0 14px 35px rgba(11, 25, 44, 0.1);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; text-align: center;
+    }
+    .strip h3 { color: var(--ocean); font-size: 19px; font-weight: 900; }
+    .strip p { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* Sections */
+    .section { max-width: 1020px; margin: 0 auto; padding: 52px 16px 12px; }
+    .sec-head { text-align: center; margin-bottom: 30px; }
+    .sec-head small { color: var(--ocean); font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; font-size: 11px; }
+    .sec-head h2 { font-family: Georgia, serif; font-size: 28px; color: var(--ocean-deep); margin-top: 4px; }
+    .sec-head p { color: var(--muted); font-size: 14px; max-width: 540px; margin: 6px auto 0; }
+
+    /* Room Cards */
+    .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(285px, 1fr)); gap: 22px; }
+    .room-card {
+      background: #fff; border-radius: 22px; overflow: hidden;
+      border: 1px solid #e2e8f0; box-shadow: 0 10px 28px rgba(11, 25, 44, 0.06);
+      display: flex; flex-direction: column;
+    }
+    .room-banner {
+      height: 155px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; color: #fff;
+    }
+    .bg-std { background: linear-gradient(135deg, #0f766e, #115e59); }
+    .bg-dlx { background: linear-gradient(135deg, #0369a1, #0c4a6e); }
+    .bg-vip { background: linear-gradient(135deg, #0b192c, #1e293b); }
+    .room-pill {
+      align-self: flex-start; background: rgba(0,0,0,0.35); color: #fef3c7;
+      padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .room-size { font-size: 12px; opacity: 0.9; font-weight: 600; }
+    .room-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .room-body h3 { font-size: 20px; font-weight: 800; color: var(--ocean-deep); }
+    .rate-box {
+      background: #f0fdfa; border: 1px solid #ccfbf1;
+      padding: 10px 14px; border-radius: 12px; margin: 12px 0;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .rate-wst { font-size: 20px; font-weight: 900; color: var(--ocean); }
+    .rate-sub { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 18px; flex: 1; }
+    .chip { background: #f1f5f9; color: #334155; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+
+    /* Dining & Amenities Box */
+    .dining-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fde68a; border-radius: 22px; padding: 24px 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; align-items: center;
+    }
+    .dining-card h3 { font-family: Georgia, serif; font-size: 22px; color: #92400e; margin-bottom: 6px; }
+    .dining-card p { font-size: 14px; color: #78350f; }
+
+    /* Interactive Booking & Rate Calculator */
+    .book-box {
+      background: linear-gradient(145deg, #0b192c 0%, #0f766e 100%);
+      border-radius: 24px; padding: 28px 20px; color: #fff;
+      box-shadow: 0 20px 45px rgba(11, 25, 44, 0.22);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 18px; }
+    .field label { display: block; font-size: 11px; font-weight: 700; color: #ccfbf1; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px; }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: none;
+      background: #fff; color: #0b192c; font-size: 14px; font-weight: 600; outline: none;
+    }
+    .total-strip {
+      background: rgba(0,0,0,0.28); border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 14px; padding: 14px 16px; margin-top: 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .total-strip strong { font-size: 22px; color: #fbbf24; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-wa { background: #22c55e; color: #fff; border: none; padding: 13px 18px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; flex: 1; }
+    .btn-sms { background: #38bdf8; color: #0b192c; border: none; padding: 13px 18px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; flex: 1; }
+
+    /* Floating Contact Bar */
+    .float-bar { position: fixed; bottom: 16px; right: 16px; display: flex; gap: 8px; z-index: 99; }
+    .float-link {
+      background: #0b192c; color: #fbbf24; border: 2px solid #fbbf24;
+      padding: 10px 15px; border-radius: 999px; text-decoration: none;
+      font-weight: 800; font-size: 13px; box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+    }
+
+    footer {
+      margin-top: 50px; background: #0b192c; color: #94a3b8;
+      text-align: center; padding: 34px 16px 85px; font-size: 13px;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+<div class="promo-bar">🌺 DIRECT BOOKING SPECIAL: Save up to 30% on Standard Rooms &amp; Get Free Breakfast!</div>
+
+<nav class="navbar">
+  <div class="brand">🌴 Le Sanita <span>Hotel</span></div>
+  <a href="#book" class="nav-cta">Book Direct</a>
+</nav>
+
+<section class="hero">
+  <div class="loc-pill">🌊 Mulinu‘u Road • Waterfront Apia, Samoa</div>
+  <h1>Island Comfort on the <span>Apia Waterfront</span></h1>
+  <p>Welcome to Le Sanita Hotel — modern air-conditioned rooms, complimentary continental breakfast, onsite restaurant &amp; bar, and warm Samoan hospitality minutes from downtown Apia.</p>
+  <div class="hero-btns">
+    <a href="#rooms" class="btn-gold">Explore Rooms &amp; Rates</a>
+    <a href="#book" class="btn-glass">Calculate Stay &amp; Book</a>
+  </div>
+</section>
+
+<div class="strip-wrap">
+  <div class="strip">
+    <div><h3>280 WST</h3><p>Rooms From / Night</p></div>
+    <div><h3>Free</h3><p>Daily Breakfast</p></div>
+    <div><h3>Free Wi-Fi</h3><p>&amp; Onsite Parking</p></div>
+    <div><h3>5 Mins</h3><p>To Apia Markets</p></div>
+  </div>
+</div>
+
+<!-- Rooms & Suites -->
+<section class="section" id="rooms">
+  <div class="sec-head">
+    <small>Accommodations</small>
+    <h2>Our Rooms &amp; Waterfront Suites</h2>
+    <p>Book direct in Samoan Tala (WST) with zero third-party booking fees.</p>
+  </div>
+
+  <div class="rooms-grid">
+    <!-- Standard Retreat -->
+    <div class="room-card">
+      <div class="room-banner bg-std">
+        <span class="room-pill">Best Value • Couples &amp; Solo</span>
+        <span class="room-size">56 m² / 600 ft² • Courtyard View</span>
+      </div>
+      <div class="room-body">
+        <h3>Standard Retreat</h3>
+        <div class="rate-box">
+          <div><span class="rate-wst">280 WST</span> <span class="rate-sub">/ night</span></div>
+          <span class="rate-sub">Breakfast for 2</span>
+        </div>
+        <div class="chips">
+          <span class="chip">❄️ Full A/C</span>
+          <span class="chip">🍳 Free Breakfast (2)</span>
+          <span class="chip">📶 Free Wi-Fi</span>
+          <span class="chip">📺 LCD TV</span>
+        </div>
+        <a href="#book" onclick="selectRoom(280, 'Standard Retreat (280 WST/night)')" class="btn-gold" style="text-align:center;">Select Standard Room</a>
+      </div>
+    </div>
+
+    <!-- Deluxe Elegance -->
+    <div class="room-card">
+      <div class="room-banner bg-dlx">
+        <span class="room-pill">Spacious • Families &amp; Groups</span>
+        <span class="room-size">67 m² / 720 ft² • Two Double Beds</span>
+      </div>
+      <div class="room-body">
+        <h3>Deluxe Elegance</h3>
+        <div class="rate-box">
+          <div><span class="rate-wst">350 WST</span> <span class="rate-sub">/ night</span></div>
+          <span class="rate-sub">Breakfast for 4</span>
+        </div>
+        <div class="chips">
+          <span class="chip">🛏️ 2 Double Beds</span>
+          <span class="chip">🍳 Free Breakfast (4)</span>
+          <span class="chip">🧺 Laundry Service</span>
+          <span class="chip">🚗 Free Parking</span>
+        </div>
+        <a href="#book" onclick="selectRoom(350, 'Deluxe Elegance (350 WST/night)')" class="btn-gold" style="text-align:center;">Select Deluxe Room</a>
+      </div>
+    </div>
+
+    <!-- VIP Suite -->
+    <div class="room-card">
+      <div class="room-banner bg-vip">
+        <span class="room-pill">👑 Waterfront Balcony View</span>
+        <span class="room-size">74 m² / 800 ft² • Apia Harbor Breeze</span>
+      </div>
+      <div class="room-body">
+        <h3>VIP Waterfront Suite</h3>
+        <div class="rate-box">
+          <div><span class="rate-wst">450 WST</span> <span class="rate-sub">/ night</span></div>
+          <span class="rate-sub">Breakfast for 4</span>
+        </div>
+        <div class="chips">
+          <span class="chip">🌅 Waterfront Balcony</span>
+          <span class="chip">🛋️ Separate Lounge</span>
+          <span class="chip">🍳 Free Breakfast (4)</span>
+          <span class="chip">✈️ Airport Transfer</span>
+        </div>
+        <a href="#book" onclick="selectRoom(450, 'VIP Waterfront Suite (450 WST/night)')" class="btn-gold" style="text-align:center;">Select VIP Suite</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Restaurant & Location -->
+<section class="section">
+  <div class="dining-card">
+    <div>
+      <h3>🍽️ Le Sanita Restaurant &amp; Lounge Bar</h3>
+      <p>Start your morning with complimentary continental breakfast (7:30 AM – 11:00 AM) or enjoy fresh Samoan &amp; international cuisine for lunch on our waterfront terrace.</p>
+    </div>
+    <div style="background:#fff;padding:16px;border-radius:16px;border:1px solid #fde68a;">
+      <p style="font-size:13px;color:#1e293b;margin-bottom:4px;"><strong>📍 Prime Mulinu‘u Road Location:</strong></p>
+      <p style="font-size:12px;color:#64748b;">• 4 mins walk to Flea Market &amp; Old Apia Market<br>• 6 mins to Savalalo &amp; Apia Waterfront<br>• Airport shuttle &amp; conference room available</p>
+    </div>
+  </div>
+</section>
+
+<!-- Direct Booking Calculator & Form -->
+<section class="section" id="book">
+  <div class="book-box">
+    <h2 style="font-family:Georgia,serif;font-size:26px;">Direct Room Reservation</h2>
+    <p style="color:#ccfbf1;font-size:14px;margin-top:4px;">Calculate your stay in WST and send your reservation request directly to our Apia front desk.</p>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Guest Full Name</label>
+        <input type="text" id="guestName" placeholder="e.g. Lani Tuilaepa" />
+      </div>
+      <div class="field">
+        <label>Select Room Type</label>
+        <select id="roomSelect" onchange="calcTotal()">
+          <option value="280">Standard Retreat — 280 WST / night</option>
+          <option value="350">Deluxe Elegance — 350 WST / night</option>
+          <option value="450">VIP Waterfront Suite — 450 WST / night</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Number of Nights</label>
+        <input type="number" id="numNights" value="2" min="1" max="30" oninput="calcTotal()" />
+      </div>
+      <div class="field">
+        <label>Check-In Date</label>
+        <input type="date" id="checkInDate" />
+      </div>
+      <div class="field">
+        <label>Seasonal Offer / Promo</label>
+        <select id="promoDisc" onchange="calcTotal()">
+          <option value="0">Standard Direct Rate (Includes Breakfast)</option>
+          <option value="0.30">30% Seasonal Promo (Standard Rooms)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Payment Preference</label>
+        <select id="payPref">
+          <option value="Pay at Hotel Front Desk (WST / Card)">Pay at Hotel (Cash / Card)</option>
+          <option value="Vodafone M-Tala / Digicel MyCash">Vodafone M-Tala / MyCash</option>
+          <option value="Bank Transfer (Overseas Guest)">Bank Transfer (NZ / AU / US)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="total-strip">
+      <div>
+        <span style="font-size:12px;color:#ccfbf1;display:block;">Estimated Total Stay (Includes Breakfast &amp; Wi-Fi)</span>
+        <strong id="totalStayWST">560 WST</strong>
+      </div>
+      <span style="font-size:12px;color:#fef3c7;">Check-in: 2:00 PM • Check-out: 12:00 PM</span>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-wa" onclick="sendBooking('wa')">📲 Book via WhatsApp</button>
+      <button type="button" class="btn-sms" onclick="sendBooking('sms')">💬 Book via SMS</button>
+    </div>
+  </div>
+</section>
+
+<div class="float-bar">
+  <a id="callBtn" href="tel:+68533007" class="float-link">📞 Call Hotel</a>
+  <a id="smsBtn" href="sms:+68533007" class="float-link">💬 SMS</a>
+</div>
+
+<footer>
+  <p><strong>Le Sanita Hotel &amp; Restaurant</strong></p>
+  <p style="margin-top:4px;">Mulinu‘u Road, Savalalo / Waterfront, Apia, Samoa</p>
+  <p style="margin-top:6px;color:#fbbf24;">Front Desk: +685 33007 • reservation@lesanitahotel.ws</p>
+  <p style="margin-top:12px;font-size:11px;opacity:0.7;">© 2026 Le Sanita Hotel Apia. Afio Mai &amp; Warm Samoan Hospitality.</p>
+</footer>
+
+<script>
+  // Demo ke liye apna number rakhein; deal final hone par "68533007" kar dein
+  const HOTEL_PHONE = "6857648325";
+
+  window.onload = function() {
+    document.getElementById('callBtn').href = "tel:+" + HOTEL_PHONE;
+    document.getElementById('smsBtn').href = "sms:+" + HOTEL_PHONE;
+    calcTotal();
+  };
+
+  function selectRoom(rate, label) {
+    document.getElementById('roomSelect').value = rate;
+    calcTotal();
+  }
+
+  function calcTotal() {
+    const rate = parseFloat(document.getElementById('roomSelect').value) || 280;
+    const nights = Math.max(1, parseInt(document.getElementById('numNights').value) || 1);
+    const disc = parseFloat(document.getElementById('promoDisc').value) || 0;
+    let total = rate * nights;
+    if (disc > 0 && rate === 280) {
+      total = total * (1 - disc);
+    }
+    document.getElementById('totalStayWST').innerText = Math.round(total).toLocaleString() + " WST";
+  }
+
+  function sendBooking(mode) {
+    const name = document.getElementById('guestName').value.trim();
+    const sel = document.getElementById('roomSelect');
+    const roomText = sel.options[sel.selectedIndex].text;
+    const nights = document.getElementById('numNights').value || 1;
+    const date = document.getElementById('checkInDate').value || "Flexible";
+    const pay = document.getElementById('payPref').value;
+    const total = document.getElementById('totalStayWST').innerText;
+
+    if (!name) {
+      alert("Talofa! Please enter your Guest Name first.");
+      return;
+    }
+
+    const msg =
+      "Talofa Le Sanita Hotel!\n" +
+      "• Guest: " + name + "\n" +
+      "• Room: " + roomText + "\n" +
+      "• Check-In: " + date + " (" + nights + " Nights)\n" +
+      "• Payment: " + pay + "\n" +
+      "• Estimated Total: " + total;
+
+    const enc = encodeURIComponent(msg);
+    if (mode === 'wa') {
+      window.location.href = "https://wa.me/" + HOTEL_PHONE + "?text=" + enc;
+    } else {
+      window.location.href = "sms:+" + HOTEL_PHONE + "?body=" + enc;
+    }
+  }
+</script>
+</body>
+</html>
